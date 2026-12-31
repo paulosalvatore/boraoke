@@ -63,5 +63,18 @@ done
 TV_RUNTIME_CDP_PORT=$(free_port) node scripts/tv-runtime-check.mjs --url "http://localhost:$tv_port/default/tv"
 step "unit tests";                      npm test
 step "playwright chromium";             npx --no-install playwright install chromium
-export PORT=$(free_port)
+# playwright.config.ts and e2e/paste-link.spec.ts also use PORT+1000 (YouTube stub):
+# pick a pair where both are free and in range.
+export PORT=$(node -e '
+const net = require("net");
+const listen = (p) => new Promise((ok) => { const s = net.createServer(); s.once("error", () => ok(null)); s.listen(p, "127.0.0.1", () => ok(s)); });
+(async () => {
+  for (let i = 0; i < 100; i++) {
+    const a = await listen(0); const port = a.address().port;
+    const b = port <= 64535 ? await listen(port + 1000) : null;
+    a.close(); if (b) { b.close(); console.log(port); return; }
+  }
+  process.exit(1);
+})();')
+[ -n "$PORT" ] || { echo "verify-green: no free port pair"; exit 1; }
 step "playwright e2e";                  NODE_OPTIONS="--localstorage-file=$tmp/e2e-ls.json" npm run test:e2e

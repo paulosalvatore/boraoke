@@ -20,7 +20,7 @@
     "measure:t125": "ts-node --transpile-only --compilerOptions '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"target\":\"es2020\",\"esModuleInterop\":true}' work/measurements/ticket-125/replay.ts",
     "measure:t135": "ts-node --transpile-only --compilerOptions '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"target\":\"es2020\",\"esModuleInterop\":true}' work/measurements/ticket-135/fold-check.ts",
     "measure:t143": "ts-node --transpile-only --compilerOptions '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"target\":\"es2020\",\"esModuleInterop\":true}' work/measurements/ticket-143/measure.ts",
-    "prepare": "git config core.hooksPath .githooks || true",
+    "prepare": "git config core.hooksPath .githooks && git config core.sshCommand \"ssh -o ServerAliveInterval=30\" || true",
     "verify:green": "bash scripts/verify-green.sh"
   },
   "dependencies": {
