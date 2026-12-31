@@ -148,8 +148,8 @@ npm run typecheck # tsc --noEmit
 
 ## Notes
 
-- CI runs this package's `node --test` suite as a step of the app workflow
-  (`.github/workflows/ci.yml`, wired in the TICKET-10 integration PR).
+- The app's local merge gate (`scripts/verify-green.sh`) runs this package's
+  `node --test` suite.
 - The engine is deliberately I/O-free: identity, persistence, realtime sync, and
   the YouTube player all live in the app that consumes this library.
 - **Accepted v1 limitation — identity is self-reported (PR #14 security
