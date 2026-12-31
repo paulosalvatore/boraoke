@@ -101,3 +101,7 @@ The full schema and event list are documented in [`work/telemetry/README.md`](wo
 - YouTube playback uses the **official YouTube IFrame Player API** only (ToS-compliant). Media is never downloaded or proxied.
 - No secrets are required to run the default (memory) driver locally or in CI. Durable persistence (the `upstash` driver) needs Upstash Redis credentials — see [Persistence](#persistence).
 - Port 3040 is dedicated to Boraoke in the agentic software house fleet.
+
+## Merge gate (local, no GitHub Actions)
+
+`npm run verify:green` (`scripts/verify-green.sh`) runs on a clean clone of the commit, with a scrubbed environment. The versioned `.githooks/pre-push` hook runs it on every push; `npm install` activates it. Emergency bypass: `git push --no-verify`.

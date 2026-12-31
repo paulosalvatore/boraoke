@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs the merge gate on every commit being pushed. Bypass (emergency only): git push --no-verify
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+zero=0000000000000000000000000000000000000000
+shas=()
+while read -r _ local_sha _ _; do
+  [ "$local_sha" = "$zero" ] && continue   # branch deletion
+  case " ${shas[*]-} " in *" $local_sha "*) ;; *) shas+=("$local_sha") ;; esac
+done
+for sha in ${shas[@]+"${shas[@]}"}; do
+  if [ ! -f "$root/scripts/verify-green.sh" ]; then
+    echo "pre-push: no scripts/verify-green.sh in this checkout, skipping gate"; exit 0
+  fi
+  bash "$root/scripts/verify-green.sh" "$sha" </dev/null
+done
