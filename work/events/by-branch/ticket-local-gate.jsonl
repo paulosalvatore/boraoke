@@ -1,0 +1,1 @@
+{"v": "1", "ts": "2026-12-31T14:12:40Z", "actor": "dev", "product": "boraoke", "ticket": null, "pr": null, "event": "work_committed", "payload": {"branch": "ticket/local-gate", "short_sha": "c0dca9c", "message_slug": "ci: move the merge gate local, remove GitHub Actions CI"}}
